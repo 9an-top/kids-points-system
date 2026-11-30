@@ -1,0 +1,6 @@
+# kids 后端薄镜像：python:3.11-slim + psycopg2-binary
+# 构建上下文 = 应用代码目录（纯本地文件，不拉代码；仅 pip 装一个驱动）
+FROM python:3.11-slim
+RUN pip install --no-cache-dir psycopg2-binary
+WORKDIR /app
+CMD ["python", "-u", "server.py"]

@@ -1,0 +1,15 @@
+[Unit]
+Description=kids container egress whitelist (DOCKER-USER)
+After=docker.service
+Requires=docker.service
+
+# 安装：复制到 /etc/systemd/system/ 并把下方路径改为你的实际部署路径
+# 见 ../DEPLOY.md 注意事项第 5 条
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/bash <APP_DIR>/deploy/egress_guard.sh
+ExecStop=/sbin/iptables -D DOCKER-USER -j KIDS_EGRESS
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%BE%3C/text%3E%3C/svg%3E">
+    <title>宠物 — 积分乐园</title>
+    <link rel="stylesheet" href="styles.css?v=14">
+</head>
+<body>
+    <div class="container">
+
+        <!-- Hero -->
+        <div class="page-hero hero-pet">
+            <h1>🐾 我的宠物</h1>
+            <p class="subtitle">喂它吃饭、陪它玩耍，看小龙猫一步步进化成传说神龙</p>
+        </div>
+
+        <main>
+            <section>
+                <!-- 宝贝选择 -->
+                <div class="form-group" style="margin-bottom:14px;">
+                    <label>选择宝贝</label>
+                    <select id="petKidSelect">
+                        <option value="">请先选一个宝贝...</option>
+                    </select>
+                </div>
+
+                <!-- 宠物展示区 -->
+                <div id="petView">
+                    <!-- 动态加载 -->
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部导航 -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <span class="nav-icon">🏠</span>
+                <span>首页</span>
+            </a>
+            <a href="earn.html" class="nav-item">
+                <span class="nav-icon">✨</span>
+                <span>赚积分</span>
+            </a>
+            <a href="redeem.html" class="nav-item">
+                <span class="nav-icon">🎁</span>
+                <span>兑换</span>
+            </a>
+            <a href="pet.html" class="nav-item active">
+                <span class="nav-icon">🐾</span>
+                <span>宠物</span>
+            </a>
+            <a href="history.html" class="nav-item">
+                <span class="nav-icon">📋</span>
+                <span>记录</span>
+            </a>
+            <a href="mine.html" class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span>我的</span>
+            </a>
+        </nav>
+
+        <!-- 领养宠物弹窗 -->
+        <div id="adoptPetModal" class="modal-overlay">
+            <div class="modal">
+                <h3>🐣 领养新宠物</h3>
+                <form id="adoptPetForm">
+                    <div class="form-group">
+                        <label>宠物名字</label>
+                        <input type="text" id="petName" placeholder="给它起个可爱的名字" required maxlength="8">
+                    </div>
+                    <div class="form-group">
+                        <label>宠物种类</label>
+                        <div id="petSpeciesSelector" class="avatar-selector">
+                            <span class="avatar-option" data-avatar="🐥">🐥</span>
+                            <span class="avatar-option" data-avatar="🐰">🐰</span>
+                            <span class="avatar-option selected" data-avatar="🐱">🐱</span>
+                            <span class="avatar-option" data-avatar="🐶">🐶</span>
+                            <span class="avatar-option" data-avatar="🐹">🐹</span>
+                            <span class="avatar-option" data-avatar="🦊">🦊</span>
+                            <span class="avatar-option" data-avatar="🐻">🐻</span>
+                            <span class="avatar-option" data-avatar="🐼">🐼</span>
+                        </div>
+                    </div>
+                    <p style="font-size:0.82rem;color:var(--text-muted);text-align:center;">
+                        每只小龙猫从神秘蛋开始长大！<br>
+                        🍖 喂食三档（5/10/20 分）· 💧 喂水每日 1 次（免费）<br>
+                        🤗 抚摸每日 1 次得 10 分 · 赚积分任务也能涨亲密，最高进化 9 阶！
+                    </p>
+                    <div class="modal-buttons">
+                        <button type="button" onclick="closePetModal()" class="btn btn-cancel">取消</button>
+                        <button type="submit" class="btn btn-submit">🐣 领养</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 装扮商店弹窗 -->
+    <div id="denModal" class="modal-overlay">
+        <div class="modal">
+            <h3>🛖 装扮商店</h3>
+            <p style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin:-6px 0 12px;">
+                用积分给小龙猫添置小窝，买过就能随时换装</p>
+            <div id="denList" class="den-list"></div>
+            <div class="modal-buttons">
+                <button type="button" onclick="closeDenModal()" class="btn btn-cancel">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 记录成长弹窗 -->
+    <div id="diaryModal" class="modal-overlay">
+        <div class="modal">
+            <h3>📔 记录成长</h3>
+            <form id="diaryForm">
+                <div class="form-group">
+                    <label>今天发生了什么值得纪念的事？</label>
+                    <textarea id="diaryText" rows="3" maxlength="40"
+                        placeholder="例：今天第一次自己学会了打招呼！" style="width:100%;resize:vertical;"></textarea>
+                </div>
+                <div class="modal-buttons">
+                    <button type="button" onclick="closeDiaryModal()" class="btn btn-cancel">取消</button>
+                    <button type="submit" class="btn btn-submit">💾 保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast 容器 -->
+    <div class="toast-container" id="toastContainer"></div>
+    <!-- 确认弹窗容器 -->
+    <div id="confirmOverlay" class="modal-overlay"></div>
+
+    <script src="js/auth.js?v=1"></script>
+    <script src="js/dataManager.js?v=13"></script>
+    <script src="js/app.js?v=26"></script>
+</body>
+</html>

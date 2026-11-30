@@ -1,0 +1,66 @@
+# ============================================================
+# 儿童积分系统 — 部署编排（共享 PG 模式）
+# 适用：主机已有一个共享 PostgreSQL 容器，并已创建名为 shared_pg
+#       的 Docker 网络（多业务系统共用同一 DB 容器）。
+# 服务：backend(python+psycopg2) + nginx(唯一对外入口，端口由 .env 的 KIDS_HTTP_PORT 控制，默认 8080)
+# 路径约定：落地前把 <APP_DIR> / <OPS_DIR> 替换为你的实际目录
+#   代码目录: <APP_DIR>   (本仓库 kids/ 的全部内容)
+#   编排目录: <OPS_DIR>   (本文件复制为 docker-compose.yaml + nginx.conf + .env)
+# 密码：从本目录 .env 读取（KIDS_PG_PASSWORD）
+# ============================================================
+
+services:
+  # ---------- Python 后端 ----------
+  backend:
+    build:
+      context: <APP_DIR>
+      dockerfile: deploy/Dockerfile.backend
+    image: kids-backend:pg
+    container_name: kids-points-backend
+    expose:
+      - 5566
+    volumes:
+      - <APP_DIR>:/app
+    working_dir: /app
+    command: python -u server.py
+    environment:
+      - PYTHONIOENCODING=utf-8
+      - KIDS_DB=postgres
+      - PGHOST=pg
+      - PGPORT=5432
+      - PGDATABASE=kids
+      - PGUSER=kids
+      - PGPASSWORD=${KIDS_PG_PASSWORD:-ChangeMe123!}
+    restart: always
+    # kids-net 仅 nginx↔backend；shared_pg 仅 backend→共享 DB
+    networks:
+      kids-net:
+        ipv4_address: 172.29.0.10
+      shared_pg: {}
+
+  # ---------- Nginx 反向代理（唯一外部入口） ----------
+  nginx:
+    image: nginx:alpine
+    container_name: kids-points-nginx
+    ports:
+      - "${KIDS_HTTP_PORT:-8080}:80"
+    volumes:
+      - <APP_DIR>:/usr/share/nginx/html:ro
+      - <OPS_DIR>/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+    restart: always
+    networks:
+      kids-net:
+        ipv4_address: 172.29.0.11
+
+networks:
+  kids-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.29.0.0/16
+          gateway: 172.29.0.1
+  shared_pg:
+    external: true
+    name: shared_pg

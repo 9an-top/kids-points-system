@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%BE%3C/text%3E%3C/svg%3E">
+    <title>积分乐园 — 儿童积分系统</title>
+    <link rel="stylesheet" href="styles.css?v=14">
+</head>
+<body>
+    <div class="container">
+
+        <!-- Hero Banner -->
+        <div class="page-hero hero-lg">
+            <h1>🏆 积分乐园</h1>
+            <p class="subtitle">让好行为变得更有趣！</p>
+        </div>
+
+        <main>
+            <!-- 宝贝卡片 -->
+            <section>
+                <h3>👶 宝贝们</h3>
+                <div id="kidsList" class="kids-grid">
+                    <!-- 动态加载 -->
+                </div>
+            </section>
+
+            <!-- 快捷操作 -->
+            <section>
+                <h3>⚡ 快捷操作</h3>
+                <div class="action-buttons">
+                    <button onclick="location.href='earn.html'" class="btn btn-earn">
+                        <span class="btn-icon">✨</span>
+                        赚积分
+                    </button>
+                    <button onclick="location.href='redeem.html'" class="btn btn-redeem">
+                        <span class="btn-icon">🎁</span>
+                        兑换奖励
+                    </button>
+                </div>
+            </section>
+
+            <!-- 最近动态 -->
+            <section>
+                <h3>📝 最近动态</h3>
+                <div id="recentList" class="activity-list">
+                    <!-- 动态加载 -->
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部导航 -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item active">
+                <span class="nav-icon">🏠</span>
+                <span>首页</span>
+            </a>
+            <a href="earn.html" class="nav-item">
+                <span class="nav-icon">✨</span>
+                <span>赚积分</span>
+            </a>
+            <a href="redeem.html" class="nav-item">
+                <span class="nav-icon">🎁</span>
+                <span>兑换</span>
+            </a>
+            <a href="pet.html" class="nav-item">
+                <span class="nav-icon">🐾</span>
+                <span>宠物</span>
+            </a>
+            <a href="history.html" class="nav-item">
+                <span class="nav-icon">📋</span>
+                <span>记录</span>
+            </a>
+            <a href="mine.html" class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span>我的</span>
+            </a>
+        </nav>
+
+    </div>
+
+    <!-- Toast 容器 -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/auth.js?v=1"></script>
+    <script src="js/dataManager.js?v=13"></script>
+    <script src="js/app.js?v=26"></script>
+</body>
+</html>
